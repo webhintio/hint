@@ -38,7 +38,8 @@ This hint checks that a website correctly uses SRI, more specifically:
   determine if the baseline is met.
 * When using a cross-origin resource (e.g.: using a script hosted in
   a third party CDN), the `<script>` or `<link>` tag needs to have a
-  valid [`crossorigin` attribute][crossorigin].
+  valid [`crossorigin` attribute][crossorigin]. Both `crossorigin` and
+  `crossorigin=""` are equivalent to `crossorigin="anonymous"`.
 * The resource is served on a [secure context][secure context]
   (i.e.: HTTPS) to guarantee the HTML and resource haven't been
   tampered during the delivery.

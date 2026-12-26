@@ -155,6 +155,14 @@ const configOriginAllTestsHttps: HintTest[] = [
         }
     },
     {
+        name: `Page with cross-origin script with SRI and bare crossorigin passes`,
+        serverConfig: generateHTMLPage(`<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin></script>`)
+    },
+    {
+        name: `Page with cross-origin script with SRI and empty crossorigin passes`,
+        serverConfig: generateHTMLPage(`<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin=""></script>`)
+    },
+    {
         name: `Page with cross-origin script with SRI and 'crossorigin="anonymous"' passes`,
         serverConfig: {
             '/': generateHTMLPage(`<link rel="stylesheet" href="/styles.css" integrity="sha384-lai7vFxeX5cfA6yRNCr/WHChPKVsaaYLX1IC1j+GOyS6RWj/BqI8bHH8AP2HPwv4">
