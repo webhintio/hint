@@ -128,10 +128,9 @@ export default class SRIHint implements IHint {
             return true;
         }
 
-        // cross-origin scripts need to be loaded with a valid "crossorigin" attribute (ie.: anonymous or use-credentials)
-        const crossorigin = normalizeString(element && element.getAttribute('crossorigin'));
+        const crossorigin = element && element.getAttribute('crossorigin');
 
-        if (!crossorigin) {
+        if (crossorigin === null) {
             const message = getMessage('crossoriginNeeded', this.context.language);
 
             this.report(urls.final, message, { element, severity: Severity.error }, evt);
@@ -139,7 +138,9 @@ export default class SRIHint implements IHint {
             return false;
         }
 
-        const validCrossorigin = crossorigin === 'anonymous' || crossorigin === 'use-credentials';
+        // A bare or empty crossorigin attribute is equivalent to "anonymous".
+        const value = normalizeString(crossorigin);
+        const validCrossorigin = crossorigin === '' || value === 'anonymous' || value === 'use-credentials';
 
         if (!validCrossorigin) {
             const message = getMessage('crossoriginInvalid', this.context.language);
